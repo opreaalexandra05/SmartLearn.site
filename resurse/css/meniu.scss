@@ -1,0 +1,174 @@
+$timp-tranzitie: 0.4s;
+$breakpoint-mediu: 1200px;
+$breakpoint-mic: 700px;
+
+
+body {
+    --meniu-text-culoare: #2D3436;
+    --meniu-hover-culoare: #0984E3;
+    --meniu-bg-submeniu: #FFFFFF;
+    --meniu-shadow: rgba(0, 0, 0, 0.15);
+}
+
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+%reset-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#meniu-principal {
+    #burger-check, .burger-icon {
+        display: none;
+    }
+
+    .meniu-lista {
+        @extend %reset-lista;
+        display: flex;
+        gap: 25px;
+
+        
+        @for $i from 1 through 5 {
+            > li:nth-child(#{$i}) {
+                animation-delay: #{$i * 0.1}s;
+            }
+        }
+
+        .optiune-principala {
+            position: relative;
+            
+            > a {
+                @include flex-center;
+                gap: 8px;
+                color: var(--meniu-text-culoare);
+                text-decoration: none;
+                font-weight: bold;
+                transition: color $timp-tranzitie ease;
+
+                &:hover {
+                    color: var(--meniu-hover-culoare);
+                }
+            }
+
+            
+            .link-acasa .text-optiune {
+                max-width: 0;
+                overflow: hidden;
+                opacity: 0;
+                transition: max-width $timp-tranzitie ease, opacity $timp-tranzitie ease;
+            }
+
+            &:hover .link-acasa .text-optiune {
+                max-width: 100px;
+                opacity: 1;
+            }
+
+             
+            .submeniu {
+                @extend %reset-lista;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background: var(--meniu-bg-submeniu);
+                padding: 10px;
+                min-width: 180px;
+                border-radius: 8px;
+                box-shadow: 0 4px 10px var(--meniu-shadow);
+                
+                transform: scale(0);
+                transform-origin: top left;
+                transition: transform $timp-tranzitie ease-in-out;
+
+                li a {
+                    display: block;
+                    padding: 8px 10px;
+                    color: var(--meniu-text-culoare);
+                    text-decoration: none;
+                    transition: color 0.3s ease;
+
+                    &:hover {
+                        color: var(--meniu-hover-culoare);
+                    }
+                }
+            }
+
+            &:hover .submeniu {
+                transform: scale(1);
+            }
+        }
+    }
+}
+
+
+@media screen and (max-width: $breakpoint-mediu) and (min-width: ($breakpoint-mic + 1px)) {
+    #meniu-principal .meniu-lista .optiune-principala > a {
+        font-size: 0.85rem;
+        .text-optiune {
+            display: none; 
+        }
+    }
+}
+
+
+@media screen and (max-width: $breakpoint-mic) {
+    #meniu-principal {
+        .burger-icon {
+            @include flex-center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--meniu-text-culoare);
+        }
+
+        .meniu-lista {
+            display: none; 
+            flex-direction: column;
+            position: absolute;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: var(--meniu-bg-submeniu);
+            box-shadow: 0 5px 15px var(--meniu-shadow);
+            z-index: 100;
+            padding: 10px 0;
+
+            .optiune-principala {
+                .link-acasa .text-optiune {
+                    display: none; 
+                }
+
+                > a {
+                    padding: 15px;
+                    justify-content: flex-start;
+                }
+
+                .submeniu {
+                    position: static;
+                    box-shadow: none;
+                    transform: none; 
+                    
+                    mask-image: linear-gradient(black, black);
+                    mask-repeat: no-repeat;
+                    mask-position: top;
+                    mask-size: 100% 0%; 
+                    transition: mask-size 0.6s ease-in-out;
+                    padding-left: 30px; 
+                }
+
+                &:hover .submeniu {
+                    mask-size: 100% 100%; 
+                }
+            }
+        }
+
+        #burger-check:checked ~ .meniu-lista {
+            display: flex;
+        }
+    }
+}
