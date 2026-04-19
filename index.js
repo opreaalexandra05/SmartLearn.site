@@ -21,8 +21,11 @@ vect_foldere.forEach(f => {
 });
 
 function afisareEroare(res, id, titlu, text, img) {
-    let e = obGlobal.obErori.info_erori.find(err => err.identificator == id) || obGlobal.obErori.eroare_default;
-    res.status(id || 500).render('pagini/eroare', {
+    let e = (id ? obGlobal.obErori.info_erori.find(err => err.identificator == id) : null)
+        || obGlobal.obErori.eroare_default;
+    let statusCod = (e.status && id) ? id : 200;
+
+    res.status(statusCod).render('pagini/eroare', {
         titlu: titlu || e.titlu,
         text: text || e.text,
         imagine: img || e.imagine
@@ -72,4 +75,11 @@ app.get(/^.*/, (req, res) => {
     });
 });
 
-app.listen(8080, () => console.log("GATA! Serverul e online la http://localhost:8080"));
+app.listen(8080, () => {
+    console.log("GATA! Serverul e online la http://localhost:8080");
+    console.log("--- Informații Căi ---");
+    console.log("Cale folder index.js (__dirname):", __dirname);
+    console.log("Cale fișier (__filename):", __filename);
+    console.log("Folder curent de lucru (process.cwd()):", process.cwd());
+    console.log("----------------------");
+});
