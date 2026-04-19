@@ -1,68 +1,56 @@
-$timp-tranzitie: 0.4s;
-$breakpoint-mediu: 1200px;
-$breakpoint-mic: 700px;
-
+$timp: 0.5s;
+$ecran-mediu: 1200px;
+$ecran-mic: 700px;
 
 body {
-    --meniu-text-culoare: #2D3436;
-    --meniu-hover-culoare: #0984E3;
-    --meniu-bg-submeniu: #FFFFFF;
-    --meniu-shadow: rgba(0, 0, 0, 0.15);
-}
-
-
-@mixin flex-center {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-
-%reset-lista {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+    --bg-meniu: #FFFFFF;
+    --txt-meniu: #2D3436;
+    --hover-meniu: #0984E3;
 }
 
 #meniu-principal {
-    #burger-check, .burger-icon {
+    position: relative;
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    #burger-check,
+    .burger-icon {
         display: none;
     }
 
     .meniu-lista {
-        @extend %reset-lista;
         display: flex;
-        gap: 25px;
-
-        
-        @for $i from 1 through 5 {
-            > li:nth-child(#{$i}) {
-                animation-delay: #{$i * 0.1}s;
-            }
-        }
+        gap: 20px;
 
         .optiune-principala {
             position: relative;
-            
-            > a {
-                @include flex-center;
+
+            >a {
+                display: flex;
+                align-items: center;
                 gap: 8px;
-                color: var(--meniu-text-culoare);
-                text-decoration: none;
+                padding: 15px;
+                color: var(--txt-meniu);
                 font-weight: bold;
-                transition: color $timp-tranzitie ease;
+                text-decoration: none;
+                transition: color 0.3s;
 
                 &:hover {
-                    color: var(--meniu-hover-culoare);
+                    color: var(--hover-meniu);
                 }
             }
 
-            
             .link-acasa .text-optiune {
+                display: inline-block;
                 max-width: 0;
                 overflow: hidden;
                 opacity: 0;
-                transition: max-width $timp-tranzitie ease, opacity $timp-tranzitie ease;
+                vertical-align: middle;
+                transition: max-width $timp ease, opacity $timp ease;
             }
 
             &:hover .link-acasa .text-optiune {
@@ -70,31 +58,28 @@ body {
                 opacity: 1;
             }
 
-             
             .submeniu {
-                @extend %reset-lista;
                 position: absolute;
                 top: 100%;
                 left: 0;
-                background: var(--meniu-bg-submeniu);
-                padding: 10px;
+                background: var(--bg-meniu);
                 min-width: 180px;
-                border-radius: 8px;
-                box-shadow: 0 4px 10px var(--meniu-shadow);
-                
                 transform: scale(0);
-                transform-origin: top left;
-                transition: transform $timp-tranzitie ease-in-out;
+                transform-origin: center top;
+                transition: transform $timp ease;
+                z-index: 100;
+                border-radius: 0 0 8px 8px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 
                 li a {
                     display: block;
-                    padding: 8px 10px;
-                    color: var(--meniu-text-culoare);
+                    padding: 10px;
+                    color: var(--txt-meniu);
                     text-decoration: none;
-                    transition: color 0.3s ease;
+                    transition: color 0.3s;
 
                     &:hover {
-                        color: var(--meniu-hover-culoare);
+                        color: var(--hover-meniu);
                     }
                 }
             }
@@ -104,70 +89,93 @@ body {
             }
         }
     }
-}
 
+    @media screen and (max-width: $ecran-mediu) and (min-width: 701px) {
+        .meniu-lista .optiune-principala>a .text-optiune {
+            display: none;
+        }
 
-@media screen and (max-width: $breakpoint-mediu) and (min-width: ($breakpoint-mic + 1px)) {
-    #meniu-principal .meniu-lista .optiune-principala > a {
-        font-size: 0.85rem;
-        .text-optiune {
-            display: none; 
+        .meniu-lista .optiune-principala>a i {
+            font-size: 1.4rem;
         }
     }
-}
 
-
-@media screen and (max-width: $breakpoint-mic) {
-    #meniu-principal {
+    @media screen and (max-width: $ecran-mic) {
         .burger-icon {
-            @include flex-center;
-            font-size: 1.8rem;
+            display: block;
+            font-size: 2rem;
             cursor: pointer;
-            color: var(--meniu-text-culoare);
+            padding: 10px;
         }
 
         .meniu-lista {
-            display: none; 
+            display: none;
             flex-direction: column;
             position: absolute;
-            top: 70px;
+            top: 100%;
             left: 0;
-            right: 0;
-            background: var(--meniu-bg-submeniu);
-            box-shadow: 0 5px 15px var(--meniu-shadow);
+            width: 100%;
+            background: var(--bg-meniu);
             z-index: 100;
-            padding: 10px 0;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
 
             .optiune-principala {
-                .link-acasa .text-optiune {
-                    display: none; 
+                width: 100%;
+
+                .text-optiune {
+                    display: inline !important;
+                    opacity: 1 !important;
+                    max-width: none !important;
                 }
 
-                > a {
-                    padding: 15px;
-                    justify-content: flex-start;
+                >a {
+                    border-bottom: 1px solid #f0f0f0;
+                    width: 100%;
+                    box-sizing: border-box;
                 }
 
                 .submeniu {
                     position: static;
+                    transform: none;
+                    display: block;
                     box-shadow: none;
-                    transform: none; 
-                    
-                    mask-image: linear-gradient(black, black);
-                    mask-repeat: no-repeat;
-                    mask-position: top;
-                    mask-size: 100% 0%; 
-                    transition: mask-size 0.6s ease-in-out;
-                    padding-left: 30px; 
+                    border-radius: 0;
+                    width: 100%;
+                    background: #fdfdfd;
+
+                    /* Aici e cheia pentru curgerea fluida fara sacadari */
+                    max-height: 0;
+                    overflow: hidden;
+
+                    -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 50%);
+                    mask-image: linear-gradient(to bottom, black 50%, transparent 50%);
+                    -webkit-mask-size: 100% 200%;
+                    mask-size: 100% 200%;
+                    -webkit-mask-position: 0 100%;
+                    mask-position: 0 100%;
+
+                    /* Tranzitia sincronizata pe height si mask */
+                    transition: max-height $timp ease-in-out,
+                        mask-position $timp linear,
+                        -webkit-mask-position $timp linear;
+
+                    li a {
+                        padding-left: 30px;
+                        border-bottom: 1px solid #f9f9f9;
+                    }
                 }
 
                 &:hover .submeniu {
-                    mask-size: 100% 100%; 
+                    /* Max-height fix, mai mare decat inaltimea submeniului, dar nu exagerat */
+                    max-height: 300px;
+                    mask-position: 0 0;
+                    -webkit-mask-position: 0 0;
                 }
             }
         }
 
-        #burger-check:checked ~ .meniu-lista {
+        /* Afiseaza meniul cand checkbox-ul este bifat (click pe hamburger) */
+        #burger-check:checked~.meniu-lista {
             display: flex;
         }
     }

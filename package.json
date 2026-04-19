@@ -1,0 +1,32 @@
+{
+  "name": "proiect-smarlearn",
+  "version": "1.0.0",
+  "description": "Platforma pentru meditații",
+  "keywords": [
+    "caută profesor meditații",
+    "meditații",
+    "pregătire bacalaureat",
+    "recenzii profesori",
+    "preț ședință matematică",
+    "programare meditații online"
+  ],
+  "homepage": "https://github.com/opreaalexandra05/SmartLearn.site#readme",
+  "bugs": {
+    "url": "https://github.com/opreaalexandra05/SmartLearn.site/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/opreaalexandra05/SmartLearn.site.git"
+  },
+  "license": "ISC",
+  "author": "Oprea Alexandra-Gabriela",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "ejs": "^5.0.1",
+    "express": "^5.2.1"
+  }
+}

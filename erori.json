@@ -1,0 +1,31 @@
+{
+  "cale_baza": "/resurse/imagini/erori",
+  "eroare_default": {
+    "titlu": "Eroare Necunoscută",
+    "text": "A apărut o problemă neprevăzută pe server.",
+    "imagine": "eroare_generica.jpg"
+  },
+  "info_erori": [
+    {
+      "identificator": 404,
+      "status": true,
+      "titlu": "Pagina nu a fost găsită",
+      "text": "Nu am găsit lecția sau pagina căutată de tine.",
+      "imagine": "404.jpg"
+    },
+    {
+      "identificator": 403,
+      "status": true,
+      "titlu": "Acces interzis",
+      "text": "Nu ai permisiunea de a vizualiza această resursă.",
+      "imagine": "403.jpg"
+    },
+    {
+      "identificator": 400,
+      "status": true,
+      "titlu": "Cerere invalidă (Bad Request)",
+      "text": "Accesarea directă a fișierelor template (.ejs) nu este permisă din motive de securitate." ,
+      "imagine": "400.jpg"
+    } 
+  ]
+}

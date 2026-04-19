@@ -40,7 +40,6 @@ body {
     padding: 0 var(--spatiere-laterala);
 }
 
-/* Corecție Media: adăugat min-width conform cerinței */
 img,
 .video-wrapper iframe,
 .iframe-wrapper iframe {
@@ -49,6 +48,16 @@ img,
     min-width: 280px;
     margin: 0 auto;
     display: block;
+}
+
+.video-responsiv {
+    display: block;
+    margin: 15px auto;
+    width: 80%;
+    min-width: 300px;
+    max-width: 800px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
 .video-wrapper {
@@ -159,6 +168,8 @@ img,
     display: flex;
     flex-direction: column;
     padding: 15px !important;
+    border-left: 5px solid var(--accent-color);
+    background: #f9f9f9;
 }
 
 .faq-container details {
@@ -254,18 +265,12 @@ footer {
     text-align: center;
 }
 
-.zona8 {
-    border-left: 5px solid var(--accent-color);
-    background: #f9f9f9;
-}
-
 h1 {
     color: var(--accent-color);
     font-size: 2.2rem;
     text-align: center;
 }
 
-/* Icon animat (Cerința 0.05) */
 @keyframes pulsare-icon {
     0% {
         transform: scale(1);
@@ -483,18 +488,57 @@ tbody tr td:hover {
     transform: translateY(0);
 }
 
+/* CERINTE VTT SI LINKURI */
+::cue {
+    background-color: rgba(255, 255, 255, 0.3) !important;
+    color: var(--text-dark);
+    font-weight: bold;
+    text-shadow: none;
+}
+
+a:visited {
+    color: var(--accent-dark);
+}
+
+a[href^="http"]::before {
+    content: "⮳ ";
+    font-size: 1.5em;
+    transition: color 0.3s ease;
+}
+
+a[href^="http"]:hover::before {
+    color: var(--accent-color);
+}
+
+main a:not(.tab-link) {
+    background-image: radial-gradient(circle, #bde0f7 0%, #bde0f7 40%, transparent 80%, transparent 100%);
+    background-position: center;
+    background-size: 0%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s ease;
+    border: 2px solid transparent;
+    padding: 2px 4px;
+}
+
+main a:not(.tab-link):hover {
+    background-size: 100%;
+}
+
+main a:not(.tab-link):active {
+    border: 2px solid var(--text-dark);
+}
+
 @media print {
-    
     @page :left {
         margin-left: 2.5cm;
         margin-right: 0.5cm;
     }
+
     @page :right {
         margin-right: 2.5cm;
         margin-left: 0.5cm;
     }
 
-    
     .watermark {
         display: block !important;
         position: fixed;
@@ -509,7 +553,6 @@ tbody tr td:hover {
         z-index: 9999;
     }
 
-    
     .banner-proiect {
         display: block !important;
         position: absolute;
@@ -522,16 +565,21 @@ tbody tr td:hover {
         margin: 0 auto;
     }
 
-    
-    img, video, iframe, figure, .video-wrapper, .iframe-wrapper, #link-top, nav, #stilizare-taburi {
+    img,
+    video,
+    iframe,
+    figure,
+    .video-wrapper,
+    .iframe-wrapper,
+    #link-top,
+    nav,
+    #stilizare-taburi {
         display: none !important;
     }
-
 
     #grid-pagina {
         display: block !important;
     }
-
 
     a {
         text-decoration: none !important;
@@ -549,11 +597,11 @@ tbody tr td:hover {
         display: flex;
         justify-content: center;
         align-items: center;
-        height: 80vh; 
-        font-size: 2.5rem; 
+        height: 80vh;
+        font-size: 2.5rem;
         text-decoration: underline;
         margin: 0;
-        page-break-after: always; 
+        page-break-after: always;
     }
 
     footer {
@@ -567,7 +615,9 @@ tbody tr td:hover {
 }
 
 @media screen {
-    .watermark, .banner-proiect {
+
+    .watermark,
+    .banner-proiect {
         display: none;
     }
 }
