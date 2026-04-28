@@ -1,0 +1,10 @@
+<% if (locals.imaginiAnimata && locals.imaginiAnimata.length> 0) { %>
+    <div class="galerie-animata-wrapper">
+        <% locals.imaginiAnimata.forEach(function(img) { %>
+            <figure>
+                <img src="<%- locals.cale_galerie %>/<%- img.cale_imagine %>" alt="<%- img.titlu %>">
+                <figcaption><%- img.titlu %></figcaption>
+            </figure>
+            <% }); %>
+    </div>
+    <% } %>

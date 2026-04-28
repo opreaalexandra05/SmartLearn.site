@@ -10,6 +10,9 @@
     <%- include('../fragmente/header.ejs') %>
 
         <main>
+            <section id="sectiune-bonus">
+                <%- include('../fragmente/galerie_animata.ejs') %>
+            </section>
             <div id="grid-pagina">
                 <section class="zona1 zona1-fpattern" id="welcome">
                     <hgroup>
@@ -107,6 +110,47 @@
                         </details>
                     </div>
                 </section>
+            </div>
+
+            <hr class="hr-stilizat">
+
+            <section style="text-align: center; margin: 2rem 0;">
+                <div class="reflexie-container">
+                    <span class="text-original">SMARTLEARN</span>
+                    <span class="text-reflexie">SMARTLEARN</span>
+                </div>
+            </section>
+
+            <section class="container" style="margin: 3rem auto; padding: 0 15px;">
+                <h2 style="text-align: center; margin-bottom: 1.5rem;">De ce SmartLearn?</h2>
+                <div class="text-coloane">
+                    SmartLearn este platforma ideală pentru elevii care doresc să atingă excelența academică prin metode
+                    moderne de învățare.
+                    Oferim acces la mentori dedicați, materiale interactive și un program flexibil adaptat nevoilor
+                    fiecărui cursant.
+                    Misiunea noastră este să transformăm procesul de învățare dintr-o obligație într-o experiență
+                    captivantă și eficientă.
+                    Fie că te pregătești pentru examene naționale sau vrei să aprofundezi un domeniu nou, aici găsești
+                    resursele necesare.
+                </div>
+            </section>
+
+            <section style="text-align: center; margin: 3rem 0;">
+                <h3>Metode Moderne de Studiu</h3>
+                <div class="duotone-container" style="margin: 20px auto;"></div>
+            </section>
+
+            <hr class="hr-stilizat">
+
+            <section class="container">
+                <%- include('../fragmente/galerie.ejs') %>
+            </section>
+
+            <div class="video-fundal-container">
+                <video autoplay loop muted playsinline>
+                    <source src="/resurse/video/fundal.mp4" type="video/mp4">
+                </video>
+                <h2>Învățare interactivă</h2>
             </div>
 
             <section id="video-vtt" style="margin: 3rem auto; text-align: center;">

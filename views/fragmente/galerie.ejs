@@ -1,0 +1,19 @@
+<section id="galerie-statica">
+    <h2>Galerie Foto</h2>
+    <div class="grid-galerie">
+        <% locals.imaginiGalerie.forEach(function(img) { let numeBase=img.cale_imagine.split('.')[0]; let
+            extensie=img.cale_imagine.split('.')[1]; %>
+            <figure>
+                <picture>
+                    <source media="(max-width: 700px)"
+                        srcset="<%- locals.cale_galerie %>/<%- numeBase %>-mic.<%- extensie %>">
+                    <source media="(max-width: 1200px)"
+                        srcset="<%- locals.cale_galerie %>/<%- numeBase %>-mediu.<%- extensie %>">
+                    <img src="<%- locals.cale_galerie %>/<%- img.cale_imagine %>" alt="<%- img.descriere %>"
+                        title="<%- img.descriere %> | Licenta: <%- img.licenta %>">
+                </picture>
+                <figcaption><%- img.titlu %></figcaption>
+            </figure>
+            <% }); %>
+    </div>
+</section>

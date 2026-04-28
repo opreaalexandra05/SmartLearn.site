@@ -1,0 +1,73 @@
+@import 'variabile_animate';
+
+.galerie-animata-wrapper {
+    width: 400px;
+    height: 300px;
+    margin: 30px auto;
+    position: relative;
+    border: 10px solid transparent;
+    border-image: url('../imagini/galerie/poza1.jpg') 30 round;
+    /* schimba cu imaginea dorita */
+
+    &:hover figure {
+        animation-play-state: paused;
+    }
+
+    figure {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        clip-path: polygon(50% 0, 50% 0, 50% 100%, 50% 100%);
+        animation: animatie-galerie ($nr-imagini * 3s) infinite linear;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        figcaption {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            text-align: center;
+        }
+    }
+
+    @for $i from 1 through 15 {
+        figure:nth-child(#{$i}) {
+            animation-delay: ($i - 1) * 3s;
+        }
+    }
+}
+
+@keyframes animatie-galerie {
+
+    0%,
+    #{(3s / ($nr-imagini * 3s)) * 80%} {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        z-index: 10;
+        opacity: 1;
+    }
+
+    #{(3s / ($nr-imagini * 3s)) * 100%} {
+        clip-path: polygon(50% 0, 50% 0, 50% 100%, 50% 100%);
+        z-index: 10;
+        opacity: 0;
+    }
+
+    100% {
+        z-index: -1;
+        opacity: 0;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    .galerie-animata-wrapper {
+        display: none;
+    }
+}

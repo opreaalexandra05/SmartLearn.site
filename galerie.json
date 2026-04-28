@@ -1,0 +1,89 @@
+{
+    "cale_galerie": "resurse/imagini/galerie",
+    "imagini": [
+        {
+            "cale_imagine": "scoala1.webp",
+            "titlu": "Ora la centru",
+            "descriere": "Copii ascultând lecția pe covor",
+            "sfert_ora": "4",
+            "licenta": "CC-BY, Autor: woodleywonderworks (via Flickr) "
+        },
+        {
+            "cale_imagine": "scoala2.webp",
+            "titlu": "Lectie",
+            "descriere": "Exersarea operatiilor",
+            "sfert_ora": "2",
+            "licenta": "CC-BY, Autor: woodleywonderworks (via Flickr)"
+        },
+        {
+            "cale_imagine": "poza1.jpg",
+            "titlu": "Concentrare",
+            "descriere": "Student învățând la bibliotecă",
+            "sfert_ora": "1",
+            "licenta": "CC0"
+        },
+        {
+            "cale_imagine": "poza2.jpg",
+            "titlu": "Resurse online",
+            "descriere": "Laptop și cursuri deschise",
+            "sfert_ora": "1",
+            "licenta": "CC0"
+        },
+        {
+            "cale_imagine": "poza3.jpg",
+            "titlu": "Matematică pură",
+            "descriere": "Calcule pe tablă",
+            "sfert_ora": "2",
+            "licenta": "CC0"
+        },
+        {
+            "cale_imagine": "poza4.jpg",
+            "titlu": "Plan de studiu",
+            "descriere": "Agendă organizată",
+            "sfert_ora": "2",
+            "licenta": "CC0"
+        },
+        {
+            "cale_imagine": "poza5.jpg",
+            "titlu": "Discuții libere",
+            "descriere": "Sesiune de Q&A",
+            "sfert_ora": "3",
+            "licenta": "CC0"
+        },
+        {
+            "cale_imagine": "poza6.jpg",
+            "titlu": "Echipa SmartLearn",
+            "descriere": "Mentori pregătiți",
+            "sfert_ora": "3",
+            "licenta": "CC0"
+        },
+        {
+            "cale_imagine": "poza7.jpg",
+            "titlu": "Workspace",
+            "descriere": "Birou de lucru modern",
+            "sfert_ora": "3",
+            "licenta": "CC0"
+        },
+        {
+            "cale_imagine": "poza8.jpg",
+            "titlu": "Succes la examen",
+            "descriere": "Elev fericit cu rezultatul",
+            "sfert_ora": "4",
+            "licenta": "CC0"
+        },
+        {
+            "cale_imagine": "poza9.jpg",
+            "titlu": "Absolvire",
+            "descriere": "Finalizarea cursului",
+            "sfert_ora": "4",
+            "licenta": "CC0"
+        },
+        {
+            "cale_imagine": "poza10.jpg",
+            "titlu": "Viitor strălucit",
+            "descriere": "Planuri de carieră",
+            "sfert_ora": "4",
+            "licenta": "CC0"
+        }
+    ]
+}

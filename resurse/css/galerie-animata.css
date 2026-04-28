@@ -1,0 +1,101 @@
+.galerie-animata-wrapper {
+  width: 400px;
+  height: 300px;
+  margin: 30px auto;
+  position: relative;
+  border: 10px solid transparent;
+  border-image: url("../imagini/galerie/poza1.jpg") 30 round;
+  /* schimba cu imaginea dorita */
+}
+.galerie-animata-wrapper:hover figure {
+  animation-play-state: paused;
+}
+.galerie-animata-wrapper figure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  clip-path: polygon(50% 0, 50% 0, 50% 100%, 50% 100%);
+  animation: animatie-galerie 9s infinite linear;
+}
+.galerie-animata-wrapper figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.galerie-animata-wrapper figure figcaption {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  text-align: center;
+}
+.galerie-animata-wrapper figure:nth-child(1) {
+  animation-delay: 0s;
+}
+.galerie-animata-wrapper figure:nth-child(2) {
+  animation-delay: 3s;
+}
+.galerie-animata-wrapper figure:nth-child(3) {
+  animation-delay: 6s;
+}
+.galerie-animata-wrapper figure:nth-child(4) {
+  animation-delay: 9s;
+}
+.galerie-animata-wrapper figure:nth-child(5) {
+  animation-delay: 12s;
+}
+.galerie-animata-wrapper figure:nth-child(6) {
+  animation-delay: 15s;
+}
+.galerie-animata-wrapper figure:nth-child(7) {
+  animation-delay: 18s;
+}
+.galerie-animata-wrapper figure:nth-child(8) {
+  animation-delay: 21s;
+}
+.galerie-animata-wrapper figure:nth-child(9) {
+  animation-delay: 24s;
+}
+.galerie-animata-wrapper figure:nth-child(10) {
+  animation-delay: 27s;
+}
+.galerie-animata-wrapper figure:nth-child(11) {
+  animation-delay: 30s;
+}
+.galerie-animata-wrapper figure:nth-child(12) {
+  animation-delay: 33s;
+}
+.galerie-animata-wrapper figure:nth-child(13) {
+  animation-delay: 36s;
+}
+.galerie-animata-wrapper figure:nth-child(14) {
+  animation-delay: 39s;
+}
+.galerie-animata-wrapper figure:nth-child(15) {
+  animation-delay: 42s;
+}
+
+@keyframes animatie-galerie {
+  0%, 26.6666666667% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    z-index: 10;
+    opacity: 1;
+  }
+  33.3333333333% {
+    clip-path: polygon(50% 0, 50% 0, 50% 100%, 50% 100%);
+    z-index: 10;
+    opacity: 0;
+  }
+  100% {
+    z-index: -1;
+    opacity: 0;
+  }
+}
+@media screen and (max-width: 1200px) {
+  .galerie-animata-wrapper {
+    display: none;
+  }
+}
