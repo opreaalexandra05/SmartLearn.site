@@ -9,10 +9,13 @@
                         srcset="<%- locals.cale_galerie %>/<%- numeBase %>-mic.<%- extensie %>">
                     <source media="(max-width: 1200px)"
                         srcset="<%- locals.cale_galerie %>/<%- numeBase %>-mediu.<%- extensie %>">
-                    <img src="<%- locals.cale_galerie %>/<%- img.cale_imagine %>" alt="<%- img.descriere %>"
-                        title="<%- img.descriere %> | Licenta: <%- img.licenta %>">
+
+                    <img src="<%- locals.cale_galerie %>/<%- img.cale_imagine %>"
+                        alt="<%- img.alt ? img.alt : img.cale_imagine %>" title="<%- img.descriere %>">
                 </picture>
-                <figcaption><%- img.titlu %></figcaption>
+                <figcaption>
+                    <span class="index"></span> <%- img.descriere %>
+                </figcaption>
             </figure>
             <% }); %>
     </div>

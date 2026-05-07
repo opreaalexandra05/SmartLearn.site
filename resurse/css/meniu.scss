@@ -59,29 +59,46 @@ body {
             }
 
             .submeniu {
-                position: absolute;
-                top: 100%;
-                left: 0;
-                background: var(--bg-meniu);
-                min-width: 180px;
-                transform: scale(0);
-                transform-origin: center top;
-                transition: transform $timp ease;
-                z-index: 100;
-                border-radius: 0 0 8px 8px;
-                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                position: static;
+                transform: none;
+                display: block;
+                box-shadow: none;
+                border-radius: 0;
+                width: 100%;
+                background: #fdfdfd;
+
+                /* 1. Starea inițială: Închis și Mascat */
+                max-height: 0;
+                overflow: hidden;
+
+                /* Definirea măștii gradient */
+                -webkit-mask-image: linear-gradient(to bottom, white 50%, transparent 50%);
+                mask-image: linear-gradient(to bottom, white 50%, transparent 50%);
+                -webkit-mask-size: 100% 200%;
+                mask-size: 100% 200%;
+
+                /* Masca pornește de jos (partea transparentă acoperă textul) */
+                -webkit-mask-position: 0 100%;
+                mask-position: 0 100%;
+
+                /* Tranziția sincronizată: masca se mișcă liniar pentru a simula curgerea */
+                transition: max-height 0.6s ease-in-out,
+                    mask-position 0.6s linear,
+                    -webkit-mask-position 0.6s linear;
 
                 li a {
-                    display: block;
-                    padding: 10px;
-                    color: var(--txt-meniu);
-                    text-decoration: none;
-                    transition: color 0.3s;
-
-                    &:hover {
-                        color: var(--hover-meniu);
-                    }
+                    padding-left: 30px;
+                    border-bottom: 1px solid #f9f9f9;
                 }
+            }
+
+            /* 2. Declanșarea animației la hover pe elementul părinte */
+            &:hover .submeniu {
+                max-height: 300px;
+                /* Valoare mai mare decât conținutul real */
+                -webkit-mask-position: 0 0;
+                /* Masca urcă la partea opacă */
+                mask-position: 0 0;
             }
 
             &:hover .submeniu {

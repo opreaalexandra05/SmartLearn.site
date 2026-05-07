@@ -94,23 +94,41 @@ app.set('views', path.join(__dirname, 'views'));
 app.use((req, res, next) => {
     res.locals.ip = req.ip;
 
+    // 1. Logica pentru Galeria Statică (Sferturi de oră)
     let minutCurent = new Date().getMinutes();
     let sfertCurent = (minutCurent < 15) ? 1 : (minutCurent < 30) ? 2 : (minutCurent < 45) ? 3 : 4;
     res.locals.cale_galerie = dateGalerie.cale_galerie || '/resurse/imagini/galerie';
     res.locals.imaginiGalerie = dateGalerie.imagini.filter(img => img.sfert_ora == sfertCurent).slice(0, 10);
 
-    // Bonus: Galerie Animata (Nr random divizibil cu 3)
-    let optiuniAnim = [3, 6, 9, 12, 15].filter(x => x <= dateGalerie.imagini.length);
+    // 2. Logica pentru Galeria Animată (Nr random divizibil cu 3 + Offset)
+    let nrTotalImagini = dateGalerie.imagini.length;
+    let optiuniAnim = [3, 6, 9, 12, 15].filter(x => x <= nrTotalImagini);
     let nrImaginiAnim = optiuniAnim[Math.floor(Math.random() * optiuniAnim.length)] || 0;
-    res.locals.imaginiAnimata = dateGalerie.imagini.slice(0, nrImaginiAnim);
-    res.locals.nrImagini = nrImaginiAnim;
 
-    // Generare SASS dinamic pentru animatie
+    // --- MODIFICARE AICI: CALCUL OFFSET ALEATOR ---
+    // Calculăm cât de mult ne putem "deplasat" în vector astfel încât 
+    // să mai putem lua încă 'nrImaginiAnim' poze consecutive.
+    let offsetMaxim = nrTotalImagini - nrImaginiAnim;
+    let offsetAleator = Math.floor(Math.random() * (offsetMaxim + 1));
+
+    // Luăm pozele consecutive folosind offset-ul calculat
+    res.locals.imaginiAnimata = dateGalerie.imagini.slice(offsetAleator, offsetAleator + nrImaginiAnim);
+    res.locals.nrImagini = nrImaginiAnim;
+    // ----------------------------------------------
+
+    // 3. Generare SASS dinamic
+    // Scriem variabila în fișierul SASS
     fs.writeFileSync(path.join(obGlobal.folderScss, '_variabile_animate.scss'), `$nr-imagini: ${nrImaginiAnim};`);
-    if (nrImaginiAnim > 0) compileazaScss('galerie-animata.scss');
+
+    // Re-compilăm CSS-ul doar dacă avem imagini de afișat
+    if (nrImaginiAnim > 0) {
+        compileazaScss('galerie-animata.scss');
+    }
 
     next();
 });
+
+app.use('/resurse', express.static(path.join(__dirname, 'resurse')));
 
 app.use('/resurse', (req, res, next) => {
     if (req.url.endsWith('/') || !req.url.includes('.')) {
@@ -118,8 +136,6 @@ app.use('/resurse', (req, res, next) => {
     }
     next();
 });
-
-app.use('/resurse', express.static(path.join(__dirname, 'resurse')));
 
 app.get(['/', '/index', '/home'], (req, res) => res.render('pagini/index'));
 

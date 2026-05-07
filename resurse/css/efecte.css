@@ -1,22 +1,23 @@
 @charset "UTF-8";
 hr.hr-stilizat {
+  position: relative;
   border: none;
-  background: transparent;
   height: 15px;
-  margin: 40px auto;
-  /* Linia de SUS vizual (folosește border-bottom ca să se curbeze în SUS la capete) */
-  border-bottom: 2px solid var(--accent-color, #007bff);
-  border-radius: 80px/15px;
+  margin: 40px 0;
+  /* hr-ul are borderul de JOS */
+  border-bottom: 2px solid var(--accent-color, #333);
+  border-radius: 30px/15px;
 }
-hr.hr-stilizat::after {
+hr.hr-stilizat::before {
   content: "";
-  display: block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
   height: 15px;
-  /* Linia de JOS vizual (folosește border-top ca să se curbeze în JOS la capete) */
-  border-top: 2px solid var(--accent-color, #007bff);
-  border-radius: 80px/15px;
-  /* O împingem puțin în jos ca să fie paralele pe centru */
-  transform: translateY(4px);
+  /* ::before are borderul de SUS */
+  border-top: 2px solid var(--accent-color, #333);
+  border-radius: 30px/15px;
 }
 
 /* Duotone */
@@ -53,46 +54,41 @@ hr.hr-stilizat::after {
   background-color: orange;
 }
 
-/* Reflexie Text - VÂRF SUS (Forma /\ ) - SOLUȚIA REPARATĂ */
 .reflexie-container {
-  position: relative;
-  display: inline-block;
-  /* Margin mare ca să nu iasă "picioarele" muntelui din pagină */
-  margin: 100px 250px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  /* Aliniere sus pentru a ajuta formarea vârfului */
+  gap: 50px;
+  /* Spațiul dintre ele (nu sunt unite) */
+  margin: 100px auto;
   cursor: pointer;
 }
-.reflexie-container .text-original {
-  position: relative;
+
+.text-original {
   font-size: 50px;
-  line-height: 50px;
   font-weight: bold;
-  color: var(--text-dark, #333);
-  z-index: 2;
-  /* Fixăm balamaua în STÂNGA-SUS */
-  transform-origin: 0% 0%;
-  /* Textul original urcă spre dreapta */
+  color: #333;
+  /* Urcă spre dreapta (spre axa OY) */
   transform: skewY(-25deg);
   transition: color 0.4s;
 }
-.reflexie-container .text-reflexie {
-  position: absolute;
-  /* Îl lipim de marginea stângă a originalului, spate în spate */
-  right: 100%;
-  top: 0;
+
+.text-reflexie {
   font-size: 50px;
-  line-height: 50px;
   font-weight: bold;
-  color: var(--text-dark, #333);
-  opacity: 0.55;
-  /* Fixăm balamaua în DREAPTA-SUS (punctul unde se atinge de original) */
-  transform-origin: 100% 0%;
-  /* 1. rotateY(180deg) - Îl oglindește simetric față de axa verticală OY
-     2. skewY(-25deg) - Îi dă panta de urcare spre centru */
-  transform: rotateY(180deg) skewY(-25deg);
+  color: #333;
+  opacity: 0.5;
+  /* 1. scaleX(-1) - Îl oglindește pe OY (literele sunt invers)
+     2. skewY(-25deg) - Aplicat pe axa oglindită, îl face să coboare spre dreapta */
+  transform: scaleX(-1) skewY(-25deg);
   transition: color 0.4s;
 }
-.reflexie-container:hover .text-original, .reflexie-container:hover .text-reflexie {
-  color: var(--accent-color, #007bff);
+
+/* Schimbare de culoare la hover pe container */
+.reflexie-container:hover .text-original,
+.reflexie-container:hover .text-reflexie {
+  color: #007bff;
 }
 
 /* Text pe coloane si Selectie */

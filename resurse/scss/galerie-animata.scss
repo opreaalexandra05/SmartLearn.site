@@ -46,21 +46,25 @@
 }
 
 @keyframes animatie-galerie {
+    0% {
+        /* Începe din centru (linie verticală) */
+        clip-path: polygon(50% 0, 50% 0, 50% 100%, 50% 100%);
+        z-index: 10;
+        opacity: 1;
+    }
 
-    0%,
-    #{(3s / ($nr-imagini * 3s)) * 80%} {
+    /* Între 5% și 80% imaginea este complet vizibilă (extinsă) */
+    5%,
+    80% {
         clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
         z-index: 10;
         opacity: 1;
     }
 
-    #{(3s / ($nr-imagini * 3s)) * 100%} {
-        clip-path: polygon(50% 0, 50% 0, 50% 100%, 50% 100%);
-        z-index: 10;
-        opacity: 0;
-    }
-
+    /* La final se închide sau dispare pentru a lăsa loc următoarei */
+    90%,
     100% {
+        clip-path: polygon(50% 0, 50% 0, 50% 100%, 50% 100%);
         z-index: -1;
         opacity: 0;
     }
